@@ -138,6 +138,10 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       RESEND_API_KEY: ${RESEND_API_KEY}
       RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL}
+      # "Entrar com o univerhub" no login. Vazio = desligado.
+      UNIVERHUB_ISSUER: ${UNIVERHUB_ISSUER:-https://accounts.univer.beauty}
+      UNIVERHUB_CLIENT_ID: ${UNIVERHUB_CLIENT_ID:-}
+      UNIVERHUB_CLIENT_SECRET: ${UNIVERHUB_CLIENT_SECRET:-}
     depends_on:
       db: { condition: service_healthy }
     expose:

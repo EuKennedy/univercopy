@@ -29,7 +29,12 @@
     "magic_link": "Enviar link mágico",
     "no_account": "Ainda não tem conta?",
     "create_account": "Criar conta",
-    "logout": "Sair"
+    "logout": "Sair",
+    "or": "ou",
+    "univerhub": "Entrar com o univerhub",
+    "univerhub_no_account": "Este e-mail do univerhub ainda não tem conta no UniverCopy.",
+    "univerhub_cancelled": "Você cancelou a entrada pelo univerhub.",
+    "univerhub_failed": "Não foi possível entrar pelo univerhub. Tente de novo ou use e-mail e senha."
   },
   "onboarding": {
     "welcome_title": "Bem-vindo ao UniverCopy",

@@ -5,6 +5,7 @@ import { nextCookies } from 'better-auth/next-js'
 
 import { db } from './db'
 import { account, invitation, member, organization as org, session, user, verification } from './db/schema/auth'
+import { univerhubLogin } from './univerhub'
 
 // ---------------------------------------------------------------------
 // Better Auth — fonte única de autenticação do admin.
@@ -58,6 +59,18 @@ export const auth = betterAuth({
     defaultCookieAttributes: { sameSite: 'lax', secure: true, httpOnly: true },
   },
 
+  account: {
+    accountLinking: {
+      // O univerhub NÃO entra em `trustedProviders`: ligar pelo e-mail exige o
+      // `email_verified` do hub. O daqui não é exigido também porque o envio da
+      // confirmação ainda não existe (Fase 3.B) e ninguém conseguiria entrar.
+      requireLocalEmailVerified: false,
+    },
+  },
+
+  // Quem cancela no provedor volta para o login, que explica o `?error=`.
+  onAPIError: { errorURL: `${baseURL}/login` },
+
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false,
@@ -101,6 +114,7 @@ export const auth = betterAuth({
     }),
     admin({ defaultRole: 'user' }),
     bearer(),
+    univerhubLogin(),
     nextCookies(), // SEMPRE por último — wraps cookie ops para Next.
   ],
 })
