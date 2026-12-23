@@ -35,7 +35,7 @@ gem "rack-attack", "~> 6.7"    # rate limit + safelist
 # -----------------------------------------------------------------------
 # Domain helpers
 # -----------------------------------------------------------------------
-gem "jwt", "~> 2.9"                  # tokens programáticos (API keys legacy)
+gem "jwt", "~> 3.3", ">= 3.3.1"      # tokens programáticos (API keys legacy)
 gem "bcrypt", "~> 3.1"               # password hash (caso precise além do Better Auth)
 gem "dry-validation", "~> 1.10"      # input schemas type-safe
 gem "json_schemer", "~> 2.4"         # valida output do LLM contra JSON Schema
