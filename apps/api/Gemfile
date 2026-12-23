@@ -18,7 +18,8 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 # Substituímos solid_queue por Sidekiq: filas priorizadas + cron + scheduler
 # casam melhor com os jobs de AI/sync. solid_cache fica como cache Rails.
 # -----------------------------------------------------------------------
-gem "sidekiq", "~> 7.3"
+# 7.3.10+: a 7.3.9 aceita connection_pool 3, que derruba o agendador ao iniciar.
+gem "sidekiq", "~> 7.3", ">= 7.3.10"
 gem "sidekiq-scheduler", "~> 6.0"
 gem "redis", "~> 5.3"
 gem "solid_cache"

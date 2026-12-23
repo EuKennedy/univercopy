@@ -98,6 +98,14 @@ services:
       dockerfile: apps/api/Dockerfile
     restart: unless-stopped
     command: ["bundle", "exec", "sidekiq"]
+    # A imagem é a da API, cujo healthcheck bate na porta 3000. Aqui não há
+    # servidor web: o worker está bem quando o processo do Sidekiq está de pé.
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f '^sidekiq [0-9]' > /dev/null"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
     environment:
       RAILS_ENV: production
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
