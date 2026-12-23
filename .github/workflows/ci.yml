@@ -115,7 +115,8 @@ jobs:
   # ----------------------------------------------------------
   ruby-security:
     name: security (Ruby)
-    runs-on: ubuntu-latest
+    # Ruby 3.3.6 (.ruby-version, same as production) has no build for newer runners.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
@@ -134,7 +135,8 @@ jobs:
   # ----------------------------------------------------------
   api:
     name: api (Rails)
-    runs-on: ubuntu-latest
+    # Ruby 3.3.6 (.ruby-version, same as production) has no build for newer runners.
+    runs-on: ubuntu-24.04
 
     services:
       postgres:

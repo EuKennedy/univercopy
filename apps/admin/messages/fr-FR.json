@@ -29,7 +29,12 @@
     "magic_link": "Envoyer un lien magique",
     "no_account": "Vous n'avez pas encore de compte ?",
     "create_account": "Créer un compte",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "or": "ou",
+    "univerhub": "Se connecter avec univerhub",
+    "univerhub_no_account": "Cet e-mail univerhub n'a pas encore de compte UniverCopy.",
+    "univerhub_cancelled": "Vous avez annulé la connexion avec univerhub.",
+    "univerhub_failed": "Connexion avec univerhub impossible. Réessayez ou utilisez votre e-mail et mot de passe."
   },
   "onboarding": {
     "welcome_title": "Bienvenue sur UniverCopy",

@@ -7,3 +7,10 @@ packages:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+
+# Versões com correção de segurança que as dependências ainda não pedem.
+overrides:
+  browserslist: ^4.28.7
+  nanoid@3: ^3.3.18
+  postcss: ^8.5.18
+  source-map-js: ^1.2.2

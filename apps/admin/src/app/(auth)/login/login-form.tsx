@@ -9,6 +9,13 @@ import { authClient } from '@/lib/auth-client'
 
 type Mode = 'password' | 'magic'
 
+/** Why the way back from the univerhub did not sign in. */
+function univerhubErrorKey(code: string) {
+  if (code === 'signup_disabled') return 'auth.univerhub_no_account'
+  if (code === 'access_denied') return 'auth.univerhub_cancelled'
+  return 'auth.univerhub_failed'
+}
+
 export function LoginForm() {
   const t = useTranslations()
   const router = useRouter()
@@ -19,7 +26,11 @@ export function LoginForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [hubLoading, setHubLoading] = useState(false)
+  const returnedError = params.get('error')
+  const [error, setError] = useState<string | null>(
+    returnedError ? t(univerhubErrorKey(returnedError)) : null,
+  )
   const [magicSent, setMagicSent] = useState(false)
 
   async function onSubmit(e: React.FormEvent) {
@@ -46,6 +57,21 @@ export function LoginForm() {
       setError(t('common.error_generic'))
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function onUniverhub() {
+    setError(null)
+    setHubLoading(true)
+    // Redirects to accounts.univer.beauty; only comes back here on failure.
+    const res = await authClient.signIn.social({
+      provider: 'univerhub',
+      callbackURL: nextPath,
+      errorCallbackURL: '/login',
+    })
+    if (res.error) {
+      setError(t('auth.univerhub_failed'))
+      setHubLoading(false)
     }
   }
 
@@ -109,6 +135,24 @@ export function LoginForm() {
         >
           {mode === 'password' ? t('auth.magic_link') : t('auth.submit')}
         </button>
+
+        <div className="flex items-center gap-3 text-xs text-[var(--uc-text-muted)]">
+          <span aria-hidden className="h-px flex-1 bg-[var(--uc-border-strong)]" />
+          {t('auth.or')}
+          <span aria-hidden className="h-px flex-1 bg-[var(--uc-border-strong)]" />
+        </div>
+
+        <GlassButton
+          variant="secondary"
+          size="lg"
+          loading={hubLoading}
+          onClick={() => void onUniverhub()}
+          className="w-full"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/univerhub-mark.png" alt="" width={20} height={20} />
+          {t('auth.univerhub')}
+        </GlassButton>
       </form>
     </GlassCard>
   )
