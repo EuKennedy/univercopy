@@ -34,7 +34,9 @@ services:
       retries: 5
 
   minio:
-    image: minio/minio:latest
+    # A MinIO saiu do Docker Hub e o `latest` derrubava a publicação. pgsty/minio é
+    # o build comunitário com o mesmo layout (o mesmo que o univerreview usa).
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
