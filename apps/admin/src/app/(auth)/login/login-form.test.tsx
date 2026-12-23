@@ -5,11 +5,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import messages from '../../../../messages/pt-BR.json'
 import { LoginForm } from './login-form'
 
-const oauth2 = vi.fn()
+const social = vi.fn()
 const nav = vi.hoisted(() => ({ query: '' }))
 
 vi.mock('@/lib/auth-client', () => ({
-  authClient: { signIn: { email: vi.fn(), magicLink: vi.fn(), oauth2: (b: unknown) => oauth2(b) } },
+  authClient: { signIn: { email: vi.fn(), magicLink: vi.fn(), social: (b: unknown) => social(b) } },
 }))
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace: vi.fn() }),
@@ -28,16 +28,16 @@ const show = (query = '') => {
 describe('Entrar com o univerhub', () => {
   afterEach(() => {
     cleanup()
-    oauth2.mockReset()
+    social.mockReset()
   })
 
   it('starts at the hub and comes back to the page the person wanted', async () => {
-    oauth2.mockResolvedValue({ error: null })
+    social.mockResolvedValue({ error: null })
     show('next=/lizzon/blog')
     fireEvent.click(screen.getByRole('button', { name: 'Entrar com o univerhub' }))
     await waitFor(() =>
-      expect(oauth2).toHaveBeenCalledWith({
-        providerId: 'univerhub',
+      expect(social).toHaveBeenCalledWith({
+        provider: 'univerhub',
         callbackURL: '/lizzon/blog',
         errorCallbackURL: '/login',
       }),
@@ -50,7 +50,7 @@ describe('Entrar com o univerhub', () => {
   })
 
   it('says so when the hub cannot be reached', async () => {
-    oauth2.mockResolvedValue({ error: { message: 'x' } })
+    social.mockResolvedValue({ error: { message: 'x' } })
     show()
     fireEvent.click(screen.getByRole('button', { name: 'Entrar com o univerhub' }))
     expect((await screen.findByRole('alert')).textContent).toContain('Não foi possível entrar')

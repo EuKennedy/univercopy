@@ -15,7 +15,7 @@ export const user = authSchema.table('user', {
   role:          text('role'),
   banned:        boolean('banned').default(false),
   banReason:     text('ban_reason'),
-  banExpiresAt:  timestamp('ban_expires_at'),
+  banExpires:    timestamp('ban_expires_at'),
   createdAt:     timestamp('created_at').notNull().defaultNow(),
   updatedAt:     timestamp('updated_at').notNull().defaultNow(),
 })
@@ -87,4 +87,5 @@ export const invitation = authSchema.table('invitation', {
   status:         text('status').notNull().default('pending'),
   expiresAt:      timestamp('expires_at').notNull(),
   inviterId:      text('inviter_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  createdAt:      timestamp('created_at').notNull().defaultNow(),
 })

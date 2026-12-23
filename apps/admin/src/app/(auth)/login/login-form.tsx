@@ -64,8 +64,8 @@ export function LoginForm() {
     setError(null)
     setHubLoading(true)
     // Redirects to accounts.univer.beauty; only comes back here on failure.
-    const res = await authClient.signIn.oauth2({
-      providerId: 'univerhub',
+    const res = await authClient.signIn.social({
+      provider: 'univerhub',
       callbackURL: nextPath,
       errorCallbackURL: '/login',
     })
